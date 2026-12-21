@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph qualifies and has no induced set reaching any positive threshold.",
+      "clause": "graph",
+      "conclusion": "The coloring may depend on the chosen graph, with no structural condition on the graph.",
+      "definitions": "The edge finset stores each unordered edge once using the smaller endpoint first.",
+      "dependencies": "Every finite simple graph can be relabeled by an ordinal and encoded by its sorted endpoint pairs.",
+      "hypotheses": "The strict order on endpoints excludes loops and the reverse copy of each edge.",
+      "nonvacuity": "Every graph on three labelled vertices is included, from the empty graph to the triangle.",
+      "quantifiers": "The outer quantification covers every finite simple graph of the exact chosen order.",
+      "scope_and_credit": "The phrase any graph in the first paragraph poses the problem for all such graphs, beyond complete graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At threshold one the graph has one vertex, no edge, and no subset reaches the threshold.",
+      "clause": "order",
+      "conclusion": "The required coloring theorem is restricted to this order without asserting the result at one additional vertex.",
+      "definitions": "The graph carrier has twice the threshold minus one vertices, represented by a finite ordinal.",
+      "dependencies": "Choosing a finite ordinal represents all graphs on the given number of vertices up to relabeling.",
+      "hypotheses": "The threshold is positive, so subtraction in the naturals is equivalent to the intended positive order.",
+      "nonvacuity": "At threshold two the carrier has three vertices and may contain a path with two edges.",
+      "quantifiers": "The threshold is chosen before the graph, and the exact order depends on that threshold.",
+      "scope_and_credit": "The exact order is specified in the first paragraph. The star in the second paragraph has one more vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A color can be unused when no subset reaches the threshold, which is consistent with a two-element palette.",
+      "clause": "palette",
+      "conclusion": "The same two-color assignment must work simultaneously on every qualifying induced subset.",
+      "definitions": "Boolean values provide the two colors. The color function is only tested on actual edges.",
+      "dependencies": "Boolean inequality means exactly that one tested edge uses each of the two available colors.",
+      "hypotheses": "A coloring defined on the edge set can extend to all pairs by a default value.",
+      "nonvacuity": "For a path of two edges on three vertices, give the two edges different colors.",
+      "quantifiers": "A single coloring is chosen for the entire graph before examining any induced subset.",
+      "scope_and_credit": "The original first paragraph requests two colors and supplies no requirement to use both when the condition is vacuous.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty or singleton vertex subset the filter is empty under the strict endpoint guard.",
+      "clause": "induced",
+      "conclusion": "Any two edges used to witness the conclusion are drawn from this filtered set.",
+      "definitions": "The filter retains precisely the graph edges with both endpoints in the chosen subset.",
+      "dependencies": "Finset filtering expresses the induced edge set without introducing edges between vertices that were nonadjacent.",
+      "hypotheses": "Both endpoints must belong to the same subset, because the claim concerns an induced subgraph.",
+      "nonvacuity": "For the three-vertex path, the full vertex set retains both edges, while a two-element subset retains at most one.",
+      "quantifiers": "The statement tests every finite subset of the chosen vertex set, including the whole vertex set.",
+      "scope_and_credit": "The original explicitly requires induced subgraphs, which is preserved by keeping every edge on the chosen vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An induced set with exactly the threshold many edges is tested. A set with one fewer is unconstrained.",
+      "clause": "threshold",
+      "conclusion": "Every induced subset meeting the threshold must satisfy the conclusion about distinct colors.",
+      "definitions": "The cardinality is the number of distinct induced edges, counted once by their sorted pair.",
+      "dependencies": "The filtered edge finset gives a natural cardinality with no duplication from edge reversal.",
+      "hypotheses": "The comparison is at least the threshold, so equality is included among the tested sizes.",
+      "nonvacuity": "At threshold two the full three-vertex path meets the bound with exactly its two edges.",
+      "quantifiers": "The same fixed positive threshold is applied to the edge count of each induced subset.",
+      "scope_and_credit": "The original asks for at least this many edges, rather than at least this many vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the threshold is one an induced set of one edge would fail, but the only allowed graph has no edge.",
+      "clause": "both",
+      "conclusion": "The conclusion is precisely that the entire induced edge set is nonmonochromatic whenever the threshold applies.",
+      "definitions": "The existential edges have unequal Boolean colors, so each of the two colors is represented.",
+      "dependencies": "Both colors appearing and the existence of unequal Boolean colors are equivalent for any induced edge set.",
+      "hypotheses": "The two edges cannot be the same because a color never differs from itself.",
+      "nonvacuity": "A triangle on three vertices has a valid coloring with one edge red and the other edges blue at threshold two.",
+      "quantifiers": "For each qualifying subset the two witness edges may be selected from that subset independently of the other subsets.",
+      "scope_and_credit": "The first paragraph asks for simultaneous nonmonochromaticity. The independent star in the second paragraph is assessed separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77c30ff5517370380add91e72aa93f3d082f012dd13341dbc6a813211aa7cf6a",
+  "repository": "lean4human/L4H-20261221-175036-B7C7-TwoColorsOnInducedSubgraphsWithManyEdges",
+  "reviewer_operation": "site-review-anZ8XHHIbbDhIM_jSd12PZT_5nV6xyIQi2VITjd7i_I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole first-paragraph question quantifies over the positive threshold and all simple graphs on twice that threshold minus one vertices. The global two-color choice and the induced-edge filter preserve the source order of quantifiers. Each tested subset must have two edges of different colors.",
+  "source_digest": "64f923aea934f61d9d696faffe84ed765eab31ea3ab08bb5633baff8911f27ae",
+  "target_id": "proposition"
+}

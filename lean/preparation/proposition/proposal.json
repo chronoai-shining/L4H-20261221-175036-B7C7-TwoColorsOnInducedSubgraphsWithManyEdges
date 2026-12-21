@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "any graph $G$",
+      "id": "graph",
+      "lean_fragment": "∀ E : Finset (Fin (2 * m - 1) × Fin (2 * m - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$2m-1$ vertices",
+      "id": "order",
+      "lean_fragment": "Fin (2 * m - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with two colors",
+      "id": "palette",
+      "lean_fragment": "∃ c : Fin (2 * m - 1) × Fin (2 * m - 1) → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any induced subgraph",
+      "id": "induced",
+      "lean_fragment": "E.filter (fun e => e.1 ∈ S ∧ e.2 ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least $m$ edges",
+      "id": "threshold",
+      "lean_fragment": "m ≤ (edgesInside E S).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is non-monochromatic",
+      "id": "both",
+      "lean_fragment": "∃ e ∈ edgesInside E S, ∃ f ∈ edgesInside E S, c e ≠ c f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa95302128b3906b0148b1e6b10b9fa8d4a15c70",
+  "reading": {
+    "en": {
+      "contribution": "The question requires a single coloring for all vertex subsets at once. The accompanying star example explains the choice of the order of the graph.",
+      "credit": "domotorp posed the problem and supplied the star example in May 2019. The example concerns a larger graph. The first paragraph asks about the smaller order.",
+      "motivation": "Once the vertices of an induced subgraph are chosen, all edges between them are fixed. Can one color the entire graph in advance so that every set spanning sufficiently many edges sees both colors?",
+      "statement": "For each positive integer $m$, can the edges of every simple graph $G$ on $2m-1$ vertices be colored red or blue so that every induced subgraph with at least $m$ edges contains both a red edge and a blue edge?",
+      "title": "Two edge colors on induced subgraphs with many edges"
+    },
+    "zh": {
+      "contribution": "同一套染色方案必须同时满足所有顶点集的要求。原帖的星图例子说明了顶点数限制的由来。",
+      "credit": "domotorp 于二〇一九年五月提出问题，并在第二段给出多一个顶点时的星图例子。主问题只问第一段指定的顶点数。",
+      "motivation": "选定顶点以后，它们之间原有的边就全部确定了。能否预先给全图染色，让每个张成足够多条边的顶点集都能看到两种颜色？",
+      "statement": "设 $m$ 是正整数。给定任意一个有 $2m-1$ 个顶点的简单图 $G$，能否给每条边染成红色或蓝色，使每个至少有 $m$ 条边的诱导子图都既有红边又有蓝边？",
+      "title": "能否让边数达到门槛的诱导子图都含两种颜色的边？"
+    }
+  },
+  "repository": "lean4human/L4H-20261221-175036-B7C7-TwoColorsOnInducedSubgraphsWithManyEdges",
+  "review_scope": {
+    "boundary_cases": "At one the graph has just one vertex and no edges. Whenever the whole graph has too few edges, every coloring qualifies. A subset spanning exactly the threshold number is included.",
+    "correspondence": {
+      "conclusion": "Every qualifying vertex subset contains two edges whose colors differ.",
+      "correspondence": "Labeling the vertices by finite ordinals gives every graph a representation. A color function on all ordered pairs restricts to the edges, and any edge coloring extends arbitrarily to the unused pairs. The existential choice of the function precedes the universal choice of the vertex set.",
+      "definitions": "Each edge is stored with its smaller endpoint first. A finite set of such pairs represents a simple graph without duplicate edges. The filter keeps exactly the edges with both endpoints selected.",
+      "hypotheses": "The graph is undirected, with no loops or parallel edges. A vertex set $S$ induces all edges of $G$ with both endpoints in $S$. The threshold counts edges. Adjacent edges may receive the same color.",
+      "reviewer": "site-review-anZ8XHHIbbDhIM_jSd12PZT_5nV6xyIQi2VITjd7i_I",
+      "scope": "The first paragraph uses the usual simple undirected graph convention. The second paragraph concerns a star of larger order and is recorded separately.",
+      "source_statement": "For each positive integer $m$, can the edges of every simple graph $G$ on $2m-1$ vertices be colored red or blue so that every induced subgraph with at least $m$ edges contains both a red edge and a blue edge?"
+    },
+    "dependencies": "Mathlib finite sets of pairs, filtering, cardinality and finite ordinal types. The two colors are represented by Boolean values.",
+    "domains": "Positive integers and finite simple undirected graphs of the prescribed order. The condition is tested on every vertex subset.",
+    "nonvacuity": "At two the triangle has three vertices. Its entire vertex set meets the edge threshold, so a constant coloring fails the required test.",
+    "preparer": "site-publication-fa95302128b3906b0148b1e6b10b9fa8d4a15c70",
+    "reviewer": "site-review-anZ8XHHIbbDhIM_jSd12PZT_5nV6xyIQi2VITjd7i_I",
+    "source_sha256": "64f923aea934f61d9d696faffe84ed765eab31ea3ab08bb5633baff8911f27ae",
+    "target_digest": "b9d4f4faec615f58f5eb52d97b88107efc2995cb9e5aa9495dafc793e2b3850e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "domotorp"
+    ],
+    "locator": "MathOverflow question 330734, revision one, first paragraph",
+    "path": "README.md",
+    "prior_credit": "domotorp posed the problem and supplied the star example in May 2019. The example concerns a larger graph. The first paragraph asks about the smaller order.",
+    "revision": "fa95302128b3906b0148b1e6b10b9fa8d4a15c70",
+    "sha256": "64f923aea934f61d9d696faffe84ed765eab31ea3ab08bb5633baff8911f27ae"
+  },
+  "source_digest": "64f923aea934f61d9d696faffe84ed765eab31ea3ab08bb5633baff8911f27ae",
+  "sources": {
+    "README.md": {
+      "sha256": "64f923aea934f61d9d696faffe84ed765eab31ea3ab08bb5633baff8911f27ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Fin.Basic\n\ndef edgesInside {n : ℕ} (E : Finset (Fin n × Fin n)) (S : Finset (Fin n)) :=\n  E.filter (fun e => e.1 ∈ S ∧ e.2 ∈ S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    ∀ E : Finset (Fin (2 * m - 1) × Fin (2 * m - 1)),\n      (∀ e ∈ E, e.1 < e.2) →\n      ∃ c : Fin (2 * m - 1) × Fin (2 * m - 1) → Bool,\n        ∀ S : Finset (Fin (2 * m - 1)), m ≤ (edgesInside E S).card →\n          ∃ e ∈ edgesInside E S, ∃ f ∈ edgesInside E S, c e ≠ c f\n",
+    "state": "preparing",
+    "target_digest": "b9d4f4faec615f58f5eb52d97b88107efc2995cb9e5aa9495dafc793e2b3850e"
+  },
+  "target_id": "proposition"
+}
