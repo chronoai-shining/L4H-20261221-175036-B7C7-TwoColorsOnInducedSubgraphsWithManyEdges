@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261221-175036-B7C7-TwoColorsOnInducedSubgraphsWithManyEdges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b9d4f4faec615f58f5eb52d97b88107efc2995cb9e5aa9495dafc793e2b3850e",
+      "source": {
+        "revision": "fa95302128b3906b0148b1e6b10b9fa8d4a15c70",
+        "path": "README.md",
+        "sha256": "64f923aea934f61d9d696faffe84ed765eab31ea3ab08bb5633baff8911f27ae",
+        "authors": [
+          "domotorp"
+        ],
+        "locator": "MathOverflow question 330734, revision one, first paragraph",
+        "prior_credit": "domotorp posed the problem and supplied the star example in May 2019. The example concerns a larger graph. The first paragraph asks about the smaller order."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, can the edges of every simple graph $G$ on $2m-1$ vertices be colored red or blue so that every induced subgraph with at least $m$ edges contains both a red edge and a blue edge?",
+          "title": "Two edge colors on induced subgraphs with many edges",
+          "value": "The number of edges sets the threshold, so the same coloring must handle dense sets of few vertices and sparse sets of many vertices."
+        },
+        "zh": {
+          "statement": "设 $m$ 是正整数。给定任意一个有 $2m-1$ 个顶点的简单图 $G$，能否给每条边染成红色或蓝色，使每个至少有 $m$ 条边的诱导子图都既有红边又有蓝边？",
+          "title": "能否让边数达到门槛的诱导子图都含两种颜色的边？",
+          "value": "门槛取决于边数，同一种染色方案既要适用于顶点少的稠密子图，也要适用于顶点多的稀疏子图。"
+        }
+      }
+    }
+  }
 }
